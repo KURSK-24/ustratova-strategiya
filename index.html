@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стратегическая разведка и план запуска · Светлана Устратова</title>
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface-2: #f3f1ed;
+    --ink: #18181b;
+    --muted: #52525b;
+    --line: #e4e4e7;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
+    --indigo: #3730a3;
+    --indigo-soft: #e0e7ff;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(24, 24, 27, 0.05);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 249, 247, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; overflow-x: auto;
+  }
+  .brand { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .nav { display: flex; gap: 14px; font-size: 13px; white-space: nowrap; }
+  .nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  .nav a:hover { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .hero {
+    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    color: #fff; border-radius: 24px; padding: 36px 32px; margin-bottom: 36px;
+    box-shadow: 0 20px 50px rgba(24,24,27,0.14);
+  }
+  .kicker {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #5eead4; margin-bottom: 12px;
+  }
+  .hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.5vw, 36px); line-height: 1.15; letter-spacing: -0.02em; }
+  .hero p { margin: 0 0 22px; color: #d4d4d8; font-size: 16px; max-width: 780px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .h-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 16px; }
+  .h-stat b { display: block; font-size: 22px; color: #fff; margin-bottom: 2px; }
+  .h-stat span { font-size: 12.5px; color: #a1a1aa; }
+
+  section { margin-bottom: 48px; }
+  .sec-tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+  h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.015em; }
+  .sec-lead { margin: 0 0 20px; color: var(--muted); max-width: 780px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 10px; font-size: 17px; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .pill.teal { background: var(--accent-soft); color: var(--accent); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .pill.rose { background: var(--rose-soft); color: var(--rose); }
+  .pill.indigo { background: var(--indigo-soft); color: var(--indigo); }
+
+  .callout {
+    background: var(--surface-2); border-left: 4px solid var(--accent);
+    border-radius: 0 14px 14px 0; padding: 16px 20px; margin-top: 16px;
+  }
+  .callout.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .callout b { display: block; margin-bottom: 4px; }
+
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 12px; }
+  .step {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+    position: relative;
+  }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-bottom: 10px;
+  }
+  .step h4 { margin: 0 0 6px; font-size: 15px; }
+  .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { background: var(--surface-2); font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+
+  /* Calculator */
+  .calc-box {
+    background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+    color: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 20px 44px rgba(15,23,42,0.16);
+  }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+  @media (max-width: 780px) { .calc-grid { grid-template-columns: 1fr; } }
+  .slider-row { margin-bottom: 16px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; color: #cbd5e1; }
+  .slider-head b { color: #5eead4; font-size: 15px; }
+  input[type=range] { width: 100%; accent-color: #14b8a6; cursor: pointer; }
+  .calc-res { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .c-metric { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px; }
+  .c-metric span { display: block; font-size: 12px; color: #94a3b8; }
+  .c-metric b { display: block; font-size: 22px; color: #fff; margin-top: 4px; }
+  .c-metric.accent b { color: #5eead4; }
+
+  ul.clean { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  ul.clean li { margin-bottom: 6px; }
+
+  .footer-cta {
+    background: var(--accent); color: #fff; border-radius: 20px; padding: 28px 32px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+  }
+  .footer-cta h2 { color: #fff; margin: 0 0 6px; }
+  .footer-cta p { margin: 0; color: #ccfbf1; max-width: 620px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Стратегическая разведка · Светлана Устратова</div>
+    <div class="nav">
+      <a href="#audit">Анализ и узкие места</a>
+      <a href="#decomp">Декомпозиция 300К → 1М</a>
+      <a href="#funnel">Автоворонка</a>
+      <a href="#content">Контент без «пластика»</a>
+      <a href="#traffic">Трафик</a>
+      <a href="#pilot">Пилот на 4 недели</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Маркетинговая разведка и план запуска · 22.12.2026</div>
+    <h1>Как превратить Базу ИИ-решений в стабильную автоворонку на 300 000 ₽/мес и выйти к 1 000 000 ₽/мес</h1>
+    <p>Без съёмок по 5 роликов в день, без бездушных аватаров и без вашего ручного контроля каждой публикации. Вы остаётесь источником смыслов и методологии - мы забираем архитектуру воронки, контент-производство, дистрибуцию и аналитику оплат.</p>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <b>253 решения</b>
+        <span>готовый продукт (5 000 ₽ / 1 мес, 9 000 ₽ / 3 мес)</span>
+      </div>
+      <div class="h-stat">
+        <b>614 CRM / 148 уч.</b>
+        <span>тёплая база для первых продаж уже на 2-й неделе</span>
+      </div>
+      <div class="h-stat">
+        <b>2 559 в ТГ</b>
+        <span>единственный канал, который сейчас даёт оплаты</span>
+      </div>
+      <div class="h-stat">
+        <b>46–60 оплат/мес</b>
+        <span>точка выхода на стартовую цель 300 000 ₽/мес</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. АУДИТ И УЗКИЕ МЕСТА -->
+  <section id="audit">
+    <span class="sec-tag">01 · Диагностика активов</span>
+    <h2>Что мы увидели на встрече и в ваших ресурсах</h2>
+    <p class="sec-lead">У вас уже собрано то, на что у большинства экспертов уходит год: сильный практический продукт, 3 потока практикума (по ~30 чел., чек 23 900 - 119 000 ₽), своя платформа вместо GetCourse и 39 агентов. Проблема не в технологиях, а в связке «продукт → трафик → оплата без вашего участия».</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="pill teal">Сильная точка</span>
+        <h3>Тёплая база и сарафан</h3>
+        <p>80% учеников на практикум приходят по рекомендациям, 20% из Telegram (2 559 подписчиков, 80-294 просмотра на пост). В CRM 614 контактов и 148 учеников - это готовый плацдарм для первых продаж подписки.</p>
+      </div>
+      <div class="card">
+        <span class="pill rose">Узкое горлышко №1</span>
+        <h3>Время и внимание эксперта</h3>
+        <p>Агенты генерируют тексты и обложки, но без редактуры звучат коряво. Поэтому всё упирается в ваше ручное время: когда выходите в сторис сами - идут заявки, когда не успеваете - воронка стоит.</p>
+      </div>
+      <div class="card">
+        <span class="pill amber">Узкое горлышко №2</span>
+        <h3>Разрыв для холодного клиента</h3>
+        <p>База из 253 решений делалась для учеников практикума (у них уже настроен агент). Холодному покупателю с улицы нужен короткий вводный урок «куда нажать за 20 минут», иначе он не сможет применить базу.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <b>Наблюдение по сайту aiustratova.ru</b>
+      В брифе вы отметили «внедрением не занимаюсь, только обучением», но на главной странице сайта остаётся блок «Разработка цифрового персонала под ваши задачи». При запуске трафика на автоворонку стоит вычистить это расхождение, чтобы не ловить нецелевые заявки на настройку под ключ.
+    </div>
+  </section>
+
+  <!-- 2. ДЕКОМПОЗИЦИЯ -->
+  <section id="decomp">
+    <span class="sec-tag">02 · Математика цели</span>
+    <h2>Декомпозиция: как складываются 300 000 ₽ и 1 000 000 ₽ в месяц</h2>
+    <p class="sec-lead">Считаем в оплатах, а не в охватах. При цене подписки 5 000 ₽ (1 мес) и 9 000 ₽ (3 мес) ориентировочный средний чек микса составляет 6 600 ₽ (60% берут месяц, 40% - три месяца).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Этап / Сценарий</th>
+            <th>Цель по выручке</th>
+            <th>Нужно оплат / мес</th>
+            <th>Лидов в бота (при CR 4%)</th>
+            <th>За счёт чего достигается</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Быстрый тест (Недели 2-3)</b></td>
+            <td>180 000 - 300 000 ₽</td>
+            <td>28 - 46 оплат</td>
+            <td>Своя база (148 уч. + 614 CRM + 2 559 ТГ)</td>
+            <td>Тёплый запуск по тем, кто уже знает вас и умеет работать с агентами</td>
+          </tr>
+          <tr>
+            <td><b>Старт системы (Месяц 2)</b></td>
+            <td><b>300 000 ₽/мес</b></td>
+            <td><b>46 оплат</b> (или 60 по 5 000 ₽)</td>
+            <td>~1 150 лидов (~38/день)</td>
+            <td>Повторные продления + органика (Reels, Shorts, ТГ, Threads)</td>
+          </tr>
+          <tr>
+            <td><b>Масштаб (Месяц 4-6)</b></td>
+            <td><b>1 000 000 ₽/мес</b></td>
+            <td>Ядро 110+ продлений + 60-80 новых</td>
+            <td>~2 000 - 2 500 лидов/мес</td>
+            <td>Рекуррент подписки + трипваер 990-1 990 ₽ + тематические мини-паки</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc-box" style="margin-top: 22px;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;">
+        <div>
+          <span class="kicker" style="margin-bottom:6px;">Интерактивная модель</span>
+          <h3 style="margin:0;font-size:20px;">Покрутите цифры воронки под ваши сценарии</h3>
+        </div>
+      </div>
+      <div class="calc-grid">
+        <div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Охватов в месяц (все площадки)</span><b id="v-reach">120 000</b></div>
+            <input type="range" id="s-reach" min="30000" max="500000" step="10000" value="120000">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Конверсия из охвата в бота (%)</span><b id="v-cr-bot">1.0%</b></div>
+            <input type="range" id="s-cr-bot" min="0.4" max="2.5" step="0.1" value="1.0">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Конверсия бота в первую оплату (%)</span><b id="v-cr-buy">4.0%</b></div>
+            <input type="range" id="s-cr-buy" min="1.5" max="8.0" step="0.5" value="4.0">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Средний чек (микс 5 000 / 9 000 ₽)</span><b id="v-check">6 600 ₽</b></div>
+            <input type="range" id="s-check" min="5000" max="9000" step="200" value="6600">
+          </div>
+        </div>
+        <div class="calc-res">
+          <div class="c-metric">
+            <span>Новых лидов в боте</span>
+            <b id="r-leads">1 200</b>
+          </div>
+          <div class="c-metric">
+            <span>Новых оплат в месяц</span>
+            <b id="r-sales">48</b>
+          </div>
+          <div class="c-metric accent">
+            <span>Выручка с новых продаж</span>
+            <b id="r-rev">316 800 ₽</b>
+          </div>
+          <div class="c-metric accent">
+            <span>Выручка на 3-й мес (с 40% продлений)</span>
+            <b id="r-ltv">570 240 ₽</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. АВТОВОРОНКА -->
+  <section id="funnel">
+    <span class="sec-tag">03 · Ответ на запрос №1</span>
+    <h2>Архитектура автоворонки под Базу ИИ-решений</h2>
+    <p class="sec-lead">Холодный человек не покупает «доступ к 253 промптам» в лоб. Он покупает решение своей конкретной задачи. Поэтому воронка строится через быстрый лид-магнит и короткий мостик для новичка.</p>
+
+    <div class="flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Точка входа (кодовое слово)</h4>
+        <p>Под каждым роликом, каруселью и постом - один понятный призыв: получить подборку ИИ-сотрудников под свою нишу.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Интерактивный лид-магнит</h4>
+        <p>Мини-тест из 3 вопросов в боте или на странице: «Кто вы и какая задача горит?» → человек сразу получает 1 готового ИИ-сотрудника бесплатно.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Вводный мостик (990 ₽ или бонус)</h4>
+        <p>Короткий урок на 20 мин «Как поставить первого агента с нуля» - снимает страх новичков, что они купят базу и не разберутся.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Оффер Базы (5 000 / 9 000 ₽)</h4>
+        <p>Демонстрация 14 направлений бизнеса, кейсов учеников 30-70 лет и выбор тарифа: 1 мес (5 000 ₽) или выгода 3 мес (9 000 ₽).</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h4>Дожим и апселл на Практикум</h4>
+        <p>Серия из 3 касаний тем, кто не оплатил + через 7-10 дней предложение активным подписчикам пойти на живой Практикум (23 900 - 119 000 ₽).</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Почему путь к 1 000 000 ₽/мес идёт через матрицу мини-продуктов</b>
+      На одном продукте за 5 000 ₽ миллион требует 200 новых оплат ежемесячно. Когда к подписке добавляются входной трипваер (990-1 990 ₽), узкие мини-паки (для руководителей, для сетевиков, для личных финансов) и регулярные продления подписки, нагрузка на холодный трафик падает в 2.5 раза.
+    </div>
+  </section>
+
+  <!-- 4. КОНТЕНТ-МАРКЕТИНГ -->
+  <section id="content">
+    <span class="sec-tag">04 · Ответ на запрос №2</span>
+    <h2>Контент-маркетинг без «пластикового контента»</h2>
+    <p class="sec-lead">Мы разделяем роль автора и роль производства. Вы не тратите часы на переписывание корявых текстов за агентами и не снимаете по 5 роликов в день.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill teal">Ваше участие: 1-2 часа в неделю</span>
+        <h3>Вы остаётесь автором смыслов</h3>
+        <ul class="clean">
+          <li>Раз в неделю наговариваете голосовое на 10-15 минут или делитесь реальным кейсом/мыслью с практикума</li>
+          <li>При желании записываете 2-3 живых коротких видео без сложного сценария (на улице, в машине, за работой)</li>
+          <li>Согласовываете ключевые смыслы и хуки одним пакетом раз в неделю</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill indigo">Наша работа: 100% упаковки и выкладки</span>
+        <h3>Мы превращаем 1 смысл в 6 площадок</h3>
+        <ul class="clean">
+          <li><b>Instagram:</b> 1-2 смысловых Reels в день (включая пробный режим для теста заголовков) + карусели с разборами из Базы</li>
+          <li><b>Telegram + Threads:</b> живые посты без AI-штампов, которые ведут в воронку и собирают реакции</li>
+          <li><b>YouTube + VK + MAX:</b> адаптация коротких роликов в Shorts и VK Клипы, а также план запуска длинных разборов (10-15 мин) под поиск YouTube</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ТРАФИК -->
+  <section id="traffic">
+    <span class="sec-tag">05 · Ответ на запрос №3</span>
+    <h2>Откуда пойдёт трафик: поэтапно и без слива бюджета</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="pill teal">Волна 1 · Недели 1-2</span>
+        <h3>Свои базы (0 ₽ на рекламу)</h3>
+        <p>148 учеников + 614 контактов CRM + 2 559 подписчиков в Telegram. Это самый быстрый способ получить первые оплаты, протестировать оффер Базы и окупить старт.</p>
+      </div>
+      <div class="card">
+        <span class="pill indigo">Волна 2 · Недели 2-6</span>
+        <h3>Органика и пробный режим</h3>
+        <p>Тестируем связки заголовков через пробный режим Reels (IG), переливаем трафик из Shorts, Threads и восстанавливаем системный YouTube (под 2027 год).</p>
+      </div>
+      <div class="card">
+        <span class="pill amber">Волна 3 · После замера CR</span>
+        <h3>Яндекс.Директ + SEO + посевы</h3>
+        <p>Только когда видим, что воронка даёт стабильную конверсию на органике, подключаем Директ (поиск/РСЯ), SEO-статейник и закупки в бизнес-каналах ТГ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ЧТО ВХОДИТ И ПИЛОТ -->
+  <section id="pilot">
+    <span class="sec-tag">06 · Ответ на запросы №4 и №5</span>
+    <h2>Что входит в нашу работу и как протестировать нас за 4 недели</h2>
+    <p class="sec-lead">Вам не нужно нанимать отдельно дизайнера, сценариста, монтажёрa и техспеца. Мы заходим одной связкой (Елена + Рома) и отвечаем за цикл от смысла до сквозной аналитики оплат.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>План пилотного запуска (4 недели)</h3>
+        <ul class="clean">
+          <li><b>Неделя 1 · Сборка:</b> упаковка оффера Базы для холодных клиентов, прототип интерактивного лид-магнита, сборка бота с метками и цепочкой дожима.</li>
+          <li><b>Неделя 2 · Деньги с базы:</b> точечный запуск по 148 ученикам, 614 контактам CRM и Telegram-каналу. Первые оплаты и замер конверсии.</li>
+          <li><b>Недели 3-4 · Холодный контур:</b> выход контента в IG (в т.ч. пробный режим), ТГ, Threads, Shorts. Сквозной отчёт: какой формат и какой заголовок принесли оплаты.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Что нужно от вас для старта</h3>
+        <ul class="clean">
+          <li>Короткий вводный урок (20-30 мин) для новичков, чтобы база работала и у тех, кто не проходил практикум</li>
+          <li>Доступ к текущей архитектуре ТГ-бота / CRM и 1-2 голосовых с кейсами учеников</li>
+          <li>Финальное «ОК» по пакету контента и единый критерий оценки - таблица реальных лидов и оплат каждую неделю</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-cta" style="margin-top: 24px;">
+      <div>
+        <h2>Следующий шаг</h2>
+        <p>Если логика пилота и декомпозиция откликаются - созвонимся на 20 минут, сверим технические детали по вашему боту, CRM и зафиксируем формат и условия теста на 4 недели.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const sReach = document.getElementById('s-reach');
+  const sCrBot = document.getElementById('s-cr-bot');
+  const sCrBuy = document.getElementById('s-cr-buy');
+  const sCheck = document.getElementById('s-check');
+
+  const fmt = n => Math.round(n).toLocaleString('ru-RU');
+
+  function updateCalc() {
+    const reach = +sReach.value;
+    const crBot = +sCrBot.value;
+    const crBuy = +sCrBuy.value;
+    const check = +sCheck.value;
+
+    document.getElementById('v-reach').textContent = fmt(reach);
+    document.getElementById('v-cr-bot').textContent = crBot.toFixed(1) + '%';
+    document.getElementById('v-cr-buy').textContent = crBuy.toFixed(1) + '%';
+    document.getElementById('v-check').textContent = fmt(check) + ' ₽';
+
+    const leads = reach * (crBot / 100);
+    const sales = leads * (crBuy / 100);
+    const rev = sales * check;
+    const ltvRev = rev * (1 + 0.4 + 0.4); // 1й месяц новые + продления 2-го и 3-го
+
+    document.getElementById('r-leads').textContent = fmt(leads);
+    document.getElementById('r-sales').textContent = fmt(sales);
+    document.getElementById('r-rev').textContent = fmt(rev) + ' ₽';
+    document.getElementById('r-ltv').textContent = fmt(ltvRev) + ' ₽';
+  }
+
+  [sReach, sCrBot, sCrBuy, sCheck].forEach(el => el.addEventListener('input', updateCalc));
+  updateCalc();
+</script>
+</body>
+</html>
