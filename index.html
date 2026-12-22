@@ -174,6 +174,8 @@
   .price-card { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 24px; cursor: pointer; transition: all 0.15s ease; }
   .price-card.selected { border-color: var(--accent); background: #f0fdfa; box-shadow: 0 12px 30px rgba(15, 118, 110, 0.12); }
   .price-big { font-size: 30px; font-weight: 800; margin: 8px 0 4px; color: var(--ink); }
+  .price-blur { filter: blur(9px); user-select: none; transition: filter 0.35s ease; }
+  .price-card.revealed .price-blur { filter: none; user-select: auto; }
 </style>
 </head>
 <body>
@@ -542,23 +544,23 @@
     </div>
 
     <div class="grid-2" style="margin-bottom:22px;">
-      <div class="price-card selected" style="border-color:#0f766e; background:linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%); position:relative;">
+      <div class="price-card" id="tariff-base" onclick="revealTariff('tariff-base', 'Выбран график 150 + 100 + 100 ₽')" style="border-color:var(--line); background:var(--surface);">
+        <span class="badge indigo" style="font-size:13px; padding:5px 12px;">Базовый тариф · Старт с января</span>
+        <div class="price-big price-blur" style="font-size:36px; margin:10px 0 4px;">350 000 ₽</div>
+        <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:10px;">за 3 месяца · оплата частями помесячно</div>
+        <p style="margin:0 0 16px; font-size:14.5px; color:var(--muted);"><span class="price-blur"><b>150 000 ₽</b> (М1) + <b>100 000 ₽</b> (М2) + <b>100 000 ₽</b> (М3)</span></p>
+        <div class="t-btn" style="display:inline-flex; align-items:center; justify-content:center; width:100%; padding:13px 18px; border-radius:12px; background:var(--ink); color:#fff; font-weight:700; font-size:15px;">Узнать стоимость и условия ↓</div>
+      </div>
+
+      <div class="price-card selected" id="tariff-ny" onclick="revealTariff('tariff-ny', '🎄 Новогоднее условие открыто: 300 000 ₽')" style="border-color:#0f766e; background:linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%); position:relative;">
         <span class="badge teal" style="font-size:13px; padding:5px 12px;">🎄 Новогоднее предложение · до 31 декабря</span>
-        <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 4px;">
+        <div class="price-blur" style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:10px 0 4px;">
           <span style="font-size:20px; color:#71717a; text-decoration:line-through; font-weight:600;">350 000 ₽</span>
           <span class="price-big" style="margin:0; font-size:36px; color:#0f766e;">300 000 ₽</span>
         </div>
-        <div style="font-size:14px; font-weight:700; color:#0f766e; margin-bottom:10px;">за весь цикл 3 месяца · выгода 50 000 ₽</div>
+        <div style="font-size:14px; font-weight:700; color:#0f766e; margin-bottom:10px;"><span class="price-blur">за весь цикл 3 месяца · выгода 50 000 ₽</span></div>
         <p style="margin:0 0 16px; font-size:14.5px; color:var(--ink);">Полный цикл запуска и сопровождения: основное производство и первые продажи в М1, докрутка 1-2 рабочих связок в М2, масштабирование и новые воронки в М3</p>
-        <div style="display:inline-flex; align-items:center; justify-content:center; width:100%; padding:13px 18px; border-radius:12px; background:#0f766e; color:#fff; font-weight:800; font-size:15px; box-shadow:0 6px 18px rgba(15,118,110,0.28);">🎄 Зафиксировать 300 000 ₽ до Нового года</div>
-      </div>
-
-      <div class="price-card" style="border-color:var(--line); background:var(--surface);">
-        <span class="badge indigo" style="font-size:13px; padding:5px 12px;">Базовый тариф · Старт с января</span>
-        <div class="price-big" style="font-size:36px; margin:10px 0 4px;">350 000 ₽</div>
-        <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:10px;">за 3 месяца · оплата частями помесячно</div>
-        <p style="margin:0 0 16px; font-size:14.5px; color:var(--muted);"><b>150 000 ₽</b> (Месяц 1: основное производство и старт продаж) + <b>100 000 ₽</b> (Месяц 2) + <b>100 000 ₽</b> (Месяц 3)</p>
-        <div style="display:inline-flex; align-items:center; justify-content:center; width:100%; padding:13px 18px; border-radius:12px; background:var(--ink); color:#fff; font-weight:700; font-size:15px;">Выбрать график 150 + 100 + 100 ₽</div>
+        <div class="t-btn" style="display:inline-flex; align-items:center; justify-content:center; width:100%; padding:13px 18px; border-radius:12px; background:#0f766e; color:#fff; font-weight:800; font-size:15px; box-shadow:0 6px 18px rgba(15,118,110,0.28);">🎄 Открыть новогоднее предложение ↓</div>
       </div>
     </div>
 
@@ -735,6 +737,12 @@ function recalc() {
   document.getElementById('r-profit').textContent = (profit >= 0 ? '+' : '') + fmt(profit) + ' ₽';
 }
 recalc();
+
+function revealTariff(id, doneText) {
+  const card = document.getElementById(id);
+  card.classList.add('revealed');
+  card.querySelector('.t-btn').textContent = doneText;
+}
 
 // Гант 13 недель
 const kg = document.getElementById('kg-gantt');
