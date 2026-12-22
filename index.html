@@ -78,6 +78,8 @@
   .sec-head p { margin: 0; color: var(--muted); max-width: 780px; }
 
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .grid-2-even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 720px) { .grid-2-even { grid-template-columns: 1fr; } }
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 
@@ -334,7 +336,7 @@
       </div>
     </div>
 
-    <div class="grid-2" style="margin-bottom:18px;">
+    <div class="grid-2-even" style="margin-bottom:18px;">
       <div class="card teal">
         <span class="badge teal">1. Внешний контур · Адаптивный темп под охваты</span>
         <h3>Как выстраиваем контент и автопостинг</h3>
