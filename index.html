@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Стратегия и декомпозиция автоворонки · Светлана Устратова</title>
+<title>Бизнес-план, декомпозиция и КП · Светлана Устратова</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root {
@@ -53,135 +53,144 @@
   .hero {
     background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
     color: #fff; border-radius: 24px; padding: 36px 32px; margin-bottom: 36px;
-    display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: center;
+    display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 24px; align-items: center;
     box-shadow: 0 20px 50px rgba(24,24,27,0.14);
   }
-  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
   .kicker {
     display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #5eead4; margin-bottom: 12px;
   }
-  .hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 35px); line-height: 1.15; letter-spacing: -0.02em; }
-  .hero p { margin: 0 0 20px; color: #d4d4d8; font-size: 15.5px; }
-  .hero-photo {
-    width: 100%; height: 350px; object-fit: cover; object-position: top center;
-    border-radius: 16px; border: 1px solid rgba(255,255,255,0.18);
-  }
+  .hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.15; letter-spacing: -0.02em; }
+  .hero p { margin: 0 0 20px; color: #d4d4d8; font-size: 16px; }
+  .hero-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-photos img { width: 100%; height: 220px; object-fit: cover; object-position: top center; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); }
+
   .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
   .h-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 14px; }
   .h-stat b { display: block; font-size: 20px; color: #fff; }
   .h-stat span { font-size: 12px; color: #a1a1aa; }
 
-  section { margin-bottom: 52px; }
+  section { margin-bottom: 48px; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
   .sec-tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
-  h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.015em; }
-  .sec-lead { margin: 0 0 20px; color: var(--muted); max-width: 860px; }
+  .sec-head h2 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.015em; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 780px; }
 
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 22px; box-shadow: var(--shadow);
-  }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
   .card.teal { border-top: 4px solid var(--accent); }
   .card.amber { border-top: 4px solid var(--amber); }
+  .card.rose { border-top: 4px solid var(--rose); }
   .card.indigo { border-top: 4px solid var(--indigo); }
-  .card h3 { margin: 0 0 10px; font-size: 17px; }
-  .card p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
-  .card p:last-child { margin-bottom: 0; }
+  .card h3 { margin: 0 0 10px; font-size: 18px; }
 
-  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-  .badge.teal { background: var(--accent-soft); color: var(--accent); }
-  .badge.amber { background: var(--amber-soft); color: var(--amber); }
-  .badge.rose { background: var(--rose-soft); color: var(--rose); }
-  .badge.indigo { background: var(--indigo-soft); color: var(--indigo); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+  .badge.teal { background: var(--accent-soft); color: #0f766e; }
+  .badge.amber { background: var(--amber-soft); color: #92400e; }
+  .badge.rose { background: var(--rose-soft); color: #9f1239; }
+  .badge.indigo { background: var(--indigo-soft); color: #3730a3; }
 
-  .callout {
-    background: var(--surface-2); border-left: 4px solid var(--accent);
-    border-radius: 0 14px 14px 0; padding: 16px 20px; margin-top: 16px;
+  ul.clean { margin: 0; padding-left: 18px; }
+  ul.clean li { margin-bottom: 7px; }
+
+  .seg-bar { display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--surface-2); padding: 5px; border-radius: 12px; margin-bottom: 16px; }
+  .seg-btn { border: 0; background: transparent; padding: 8px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s ease; }
+  .seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  .donut-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 720px) { .donut-wrap { grid-template-columns: 1fr; } }
+  .donut-svg { width: 220px; height: 220px; margin: 0 auto; display: block; }
+  .legend-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); margin-bottom: 8px; font-size: 14px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+
+  /* Decomp funnel */
+  .decomp-step {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 14px 18px; border-radius: 12px; background: var(--surface-2); margin-bottom: 8px;
+    border-left: 5px solid var(--accent);
   }
-  .callout.warn { border-left-color: var(--amber); background: #fffbeb; }
-  .callout b { display: block; margin-bottom: 4px; }
+  .decomp-step b { font-size: 16px; }
+  .decomp-step small { display: block; color: var(--muted); font-size: 13px; }
+  .decomp-num { font-size: 20px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .sc-tile { padding: 15px; border-radius: 14px; cursor: pointer; border: 2px solid transparent; transition: all 0.15s ease; display: flex; flex-direction: column; justify-content: space-between; }
+  .sc-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+  .sc-tile.active { border-color: var(--ink); box-shadow: 0 8px 22px rgba(24,24,27,0.14); }
+  .sc-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; padding: 8px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; background: var(--ink); color: #fff; text-decoration: none; width: 100%; }
+  .sc-tile.active .sc-cta { background: var(--accent); color: #fff; }
 
-  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
-  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
-  .step-num {
-    width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff;
-    font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-bottom: 10px;
-  }
-  .step h4 { margin: 0 0 6px; font-size: 15.5px; }
-  .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  /* Bot chat mock */
+  .chat-box { background: #eef2f6; border-radius: 14px; padding: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+  .chat-msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; line-height: 1.4; }
+  .chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 3px; }
+  .chat-msg.bot { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 3px; }
 
-  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  /* Clean visual Gantt */
+  .kg-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; margin-bottom: 12px; }
+  .kg-legend span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .kg-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .kg-box { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .kg-grid { display: grid; grid-template-columns: 195px repeat(13, minmax(52px, 1fr)); min-width: 900px; font-size: 12px; }
+  .kg-hd { background: var(--surface-2); text-align: center; padding: 8px 2px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); font-weight: 700; color: var(--muted); }
+  .kg-hd b { display: block; color: var(--ink); font-size: 13px; }
+  .kg-lbl { position: sticky; left: 0; background: var(--surface); z-index: 2; padding: 10px 12px; border-right: 1px solid var(--line); border-top: 1px solid var(--line); font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .kg-lbl i { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .kg-cell { border-top: 1px solid var(--line); border-left: 1px solid var(--line); min-height: 36px; }
+  .kg-bar { margin: 5px 3px; border-radius: 7px; padding: 4px 8px; color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; align-self: center; z-index: 1; }
+  .kg-bar.ms { border: 2px solid currentColor; background: #fff !important; font-weight: 700; }
+
+  .strip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  @media (max-width: 720px) { .strip-3 { grid-template-columns: 1fr; } }
+  .strip-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .strip-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+  .strip-card .cap { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
+  .strip-card .cap b { color: var(--ink); display: block; font-size: 13.5px; margin-bottom: 2px; }
+
+  details.acc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 14px; }
+  details.acc summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  details.acc summary::after { content: "Развернуть таблицу +"; font-size: 13px; color: #fff; background: var(--accent); padding: 6px 12px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
+  details.acc[open] summary::after { content: "Свернуть -"; background: var(--ink); }
+  details.acc.bright { border: 2px solid var(--accent); background: #f0fdfa; }
+  details.acc .acc-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  .tbl-scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { background: var(--surface-2); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-  tr:last-child td { border-bottom: none; }
-  tr.hl { background: #f0fdfa; }
-  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td.pos { color: var(--accent); font-weight: 700; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pos { color: #0f766e; font-weight: 700; }
 
-  .chart-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 22px; box-shadow: var(--shadow); margin-top: 18px;
-  }
-  .chart-wrap { position: relative; height: 320px; width: 100%; }
+  .calc-box { background: #18181b; color: #fff; border-radius: 18px; padding: 26px; margin-top: 18px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 13px; color: #d4d4d8; margin-bottom: 6px; }
+  .slider-row input[type=range] { width: 100%; accent-color: #2dd4bf; }
+  .calc-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); }
+  .calc-res div b { display: block; font-size: 20px; color: #5eead4; }
+  .calc-res div span { font-size: 12px; color: #a1a1aa; }
 
-  .calc-box {
-    background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
-    color: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 20px 44px rgba(15,23,42,0.16);
-    margin-top: 22px;
-  }
-  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
-  @media (max-width: 780px) { .calc-grid { grid-template-columns: 1fr; } }
-  .slider-row { margin-bottom: 16px; }
-  .slider-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; color: #cbd5e1; }
-  .slider-head b { color: #5eead4; font-size: 15px; }
-  input[type=range] { width: 100%; accent-color: #14b8a6; cursor: pointer; }
-  .calc-res { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .c-metric { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px; }
-  .c-metric span { display: block; font-size: 12px; color: #94a3b8; }
-  .c-metric b { display: block; font-size: 22px; color: #fff; margin-top: 4px; }
-  .c-metric.accent b { color: #5eead4; }
-
-  .offer-box {
-    background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-    color: #fff; border-radius: 22px; padding: 32px; box-shadow: 0 20px 44px rgba(15,118,110,0.22);
-    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center;
-  }
-  @media (max-width: 820px) { .offer-box { grid-template-columns: 1fr; } }
-  .offer-price {
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 18px; padding: 22px;
-  }
-  .offer-price .big { font-size: 32px; font-weight: 800; line-height: 1.1; margin: 6px 0; }
-  .offer-price small { color: #ccfbf1; display: block; font-size: 13px; }
-
-  ul.clean { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
-  ul.clean li { margin-bottom: 6px; }
-  .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
-  .screen-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-  .screen-card img { width: 100%; height: 155px; object-fit: cover; display: block; }
-  .screen-card div { padding: 10px 14px; font-size: 13px; color: var(--muted); }
-  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 14px; }
-  summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+  .price-card { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 24px; cursor: pointer; transition: all 0.15s ease; }
+  .price-card.selected { border-color: var(--accent); background: #f0fdfa; box-shadow: 0 12px 30px rgba(15, 118, 110, 0.12); }
+  .price-big { font-size: 30px; font-weight: 800; margin: 8px 0 4px; color: var(--ink); }
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand">Стратегия и декомпозиция · Светлана Устратова</div>
-    <div class="nav">
-      <a href="#market">1. Рынок и конкуренты</a>
-      <a href="#system">2. Система и стартеры</a>
-      <a href="#economics">3. Декомпозиция и экономика</a>
-      <a href="#cohorts">4. Юнит-экономика и когорты</a>
-      <a href="#risks">5. Зона ответственности и риски</a>
-      <a href="#gantt">6. План на 12 недель</a>
-      <a href="#offer">7. Состав работ и стоимость</a>
-    </div>
+    <div class="brand">Светлана Устратова · Бизнес-план (2027)</div>
+    <nav class="nav">
+      <a href="#market">1. Рынок и ЦА</a>
+      <a href="#competitors">2. Конкуренты</a>
+      <a href="#system">2Б. Система</a>
+      <a href="#decomp">3. Декомпозиция</a>
+      <a href="#cohorts">4. Когорты и Калькулятор</a>
+      <a href="#analytics">5. Аналитика и риски</a>
+      <a href="#gantt">6. Гант и План 2027</a>
+      <a href="#offer">7. Стоимость</a>
+    </nav>
   </div>
 </div>
 
@@ -190,549 +199,553 @@
   <!-- HERO -->
   <div class="hero">
     <div>
-      <div class="kicker">Маркетинговая разведка, юнит-экономика и план работ · 22.12.2026</div>
-      <h1>Система привлечения и автопродаж для Мастерской ИИ-решений</h1>
-      <p>Разработка, сборка и докрутка автоворонки под Базу ИИ-решений (5 000 / 9 000 ₽) и Практикум (23 900 - 119 000 ₽) с полным циклом производства и дистрибуции контента. Вы даёте смыслы 1-2 часа в неделю - мы управляем заявками, конверсиями и оплатами.</p>
+      <span class="kicker">Комплексный бизнес-план и КП · Обучение ИИ и База решений</span>
+      <h1>Система привлечения и автопродаж для Мастерской ИИ-решений: декомпозиция, когорты и план на 2027 год</h1>
+      <p>Каждый экран этой страницы опирается на математику и воронку. Мы не просто производим контент — мы управляем заявками, тестируем стартеры, докручиваем автоворонки и доводим трафик до оплат</p>
       <div class="hero-stats">
-        <div class="h-stat">
-          <b>253 решения</b>
-          <span>готовый продукт по 14 направлениям бизнеса</span>
-        </div>
-        <div class="h-stat">
-          <b>614 CRM / 148 уч.</b>
-          <span>тёплая база для первых продаж в Месяце 1</span>
-        </div>
-        <div class="h-stat">
-          <b>2 559 в ТГ</b>
-          <span>основа текущих продаж (80-294 просм./пост)</span>
-        </div>
-        <div class="h-stat">
-          <b>12 недель</b>
-          <span>цикл от сборки воронки до стабильных оплат</span>
-        </div>
+        <div class="h-stat"><b>253 решения</b><span>готовая База по 14 направлениям бизнеса</span></div>
+        <div class="h-stat"><b>614 CRM / 148 уч.</b><span>тёплая база для быстрого старта в М1</span></div>
+        <div class="h-stat"><b>2 559 в ТГ</b><span>ядро текущих продаж (80-294 просм.)</span></div>
       </div>
     </div>
-    <div>
-      <img src="img/svetlana.jpg" alt="Светлана Устратова" class="hero-photo">
+    <div class="hero-photos">
+      <img src="img/svetlana.jpg" alt="Светлана Устратова">
+      <img src="img/og-agent.jpg" alt="Практикум ИИ-сотрудник за один день">
     </div>
   </div>
 
-  <!-- 1. РЫНОК И КОНКУРЕНТЫ -->
+  <!-- 1. РЫНОК И 3 СЕГМЕНТА -->
   <section id="market">
-    <span class="sec-tag">01 · Конкурентное окружение и позиция Светланы</span>
-    <h2>Реальные игроки на вашем рынке и за счёт чего выигрываем</h2>
-    <p class="sec-lead">На рынке уже есть сильные клубы по контент-заводам и готовые операционные системы со скиллами и движками. Поэтому задача стратегии не в том, чтобы выдумывать искусственную уникальность, а в том, чтобы точно занять свой сегмент аудитории (управленцы, собственники МСБ, сетевики и новички 30-70 лет), дать понятный вход по цене (5 000 / 9 000 ₽) и выстроить системную автоворонку, которой у большинства конкурентов либо нет, либо она заточена только под технарей и маркетологов.</p>
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">1 · Рынок, 3 сегмента ЦА и достижимая доля</span>
+        <h2>Объём спроса в РФ, портреты аудитории и наша доля за 3, 6 и 12 месяцев</h2>
+        <p>Отталкиваемся от активного бизнес- и экспертного онлайн-рынка в РФ (~1,5 млн человек в год, которые ищут внедрение нейросетей в работу и бизнес)</p>
+      </div>
+    </div>
 
     <div class="grid-3" style="margin-bottom:18px;">
-      <div class="card">
-        <span class="badge teal">Сегмент А · Ядро выручки</span>
-        <h3>Собственники и руководители МСБ</h3>
-        <p>Нужно делегировать аналитику, таблицы, регламенты и рутину без найма лишнего штата. Готовы покупать Базу за 5 000 / 9 000 ₽ и доходить до Практикума за 29 000 - 119 000 ₽.</p>
+      <div class="card teal">
+        <span class="badge teal">Сегмент 1 · Собственники и управленцы МСБ</span>
+        <h3>Делегирование рутины</h3>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Хотят переложить аналитику, таблицы, регламенты и контент на ИИ-сотрудников без найма лишнего штата. Покупают Базу (5 000 / 9 000 ₽) и доходят до Практикума (29 000 - 119 000 ₽)</p>
       </div>
-      <div class="card">
-        <span class="badge indigo">Сегмент Б · Массовый трафик</span>
-        <h3>Эксперты, фрилансеры, практики</h3>
-        <p>Видят, что отстают от рынка, но тонут в потоке новостей. Им нужны готовые связки «скопировал ИИ-сотрудника под свою задачу и запустил».</p>
+      <div class="card indigo">
+        <span class="badge indigo">Сегмент 2 · Эксперты, фрилансеры, практики</span>
+        <h3>Готовые связки под нишу</h3>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Тонут в потоке обновлений нейросетей и не успевают собирать агентов с нуля. Ищут готовую базу под свою роль «скопировал и запустил»</p>
       </div>
-      <div class="card">
-        <span class="badge amber">Сегмент В · Новички 30-70 лет и МЛМ</span>
-        <h3>Аудитория с нулевым опытом в ИИ</h3>
-        <p>Даёт самый сильный сарафан (80% ваших текущих продаж), но боится сложных интерфейсов и «вайб-кодинга». Закрывается коротким вводным уроком внутри самой Базы.</p>
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Реальный игрок / направление</th>
-            <th>Формат и продукт</th>
-            <th>Фокус аудитории</th>
-            <th>Как конкурируем (позиция, цена, воронка)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>Клубы по контент-заводам</b><br><small>Алекс Мерзляков, Артемий Миллер (Viralex Club), Тимочка</small></td>
-            <td>Закрытые клубы, связки на Python / n8n / Claude Code / Codex, автоматизация контента</td>
-            <td>Продвинутые пользователи, маркетологи, арбитражники и те, кто строит контент-машины</td>
-            <td>Уклон в контент и техсвязки; аудитория Светланы (управленцы и новички 30-70 лет) туда не заходит из-за порога сложности. Мы забираем их понятным бизнес-языком и живой установкой</td>
-          </tr>
-          <tr>
-            <td><b>Операционные системы и вайб-кодинг</b><br><small>Иван Сергеев (theivansergeev.com)</small></td>
-            <td>Готовая операционная система со скиллами, плагинами, движками + обучение вайб-кодингу и маркетингу</td>
-            <td>Предприниматели и эксперты, готовые глубоко погружаться в сборку систем</td>
-            <td>Высокий чек и глубокое погружение. База Светланы за 5 000 / 9 000 ₽ даёт более лёгкий и дешёвый вход для широкого рынка, а затем греет на Практикум</td>
-          </tr>
-          <tr>
-            <td><b>Практикумы по ИИ-маркетингу</b><br><small>Роман Жилин (zhilinroman.ru) и аналоги</small></td>
-            <td>Живые воркшопы и 4-дневные интенсивы (35 000 - 40 000 ₽ и выше)</td>
-            <td>Маркетологи, эксперты, инфобизнес</td>
-            <td>Упор в маркетинг и продажи; у Светланы фокус на бизнес-процессах, аналитике и готовых ролях для любого бизнеса + 80% сарафана</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="screens-grid">
-      <div class="screen-card">
-        <img src="img/og-agent.jpg" alt="Практикум">
-        <div><b>Практикум:</b> 3 потока (~30 чел.), чеки 23 900 - 119 000 ₽ (80% сарафан)</div>
-      </div>
-      <div class="screen-card">
-        <img src="img/roadmap.png" alt="Платформа">
-        <div><b>Своя платформа:</b> 253 решения по 14 нишам, переезд с GetCourse</div>
-      </div>
-      <div class="screen-card">
-        <img src="img/zadachnik.png" alt="Задачник">
-        <div><b>Узкое место:</b> агенты экономят рутину, но тексты и хуки требуют рук</div>
-      </div>
-      <div class="screen-card">
-        <img src="img/reels-frame.jpg" alt="Соцсети">
-        <div><b>Активы сейчас:</b> ТГ 2 559 (80-294 просм.), IG 0 продаж, ВК 7К, YT 6К</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. КАКУЮ СИСТЕМУ СТРОИМ -->
-  <section id="system">
-    <span class="sec-tag">02 · Какую систему мы строим (полный цикл управления заявками и оплатами)</span>
-    <h2>Не просто поток контента, а управляемая машина воронок и оплат</h2>
-    <p class="sec-lead">Наше сопровождение - это не «нарезать много роликов и выложить». Мы управляем заявками и оплатами, докручиваем воронки на каждом этапе. Причём <b>стартером воронки может быть любой формат</b> под конкретную аудиторию и гипотезу: экспертная статья, интерактивный тест-подборщик, короткое бесплатное видео на 10-15 минут или вебинар (живой или в записи). Под выбранный стартер мы создаём контент, размножаем его в разных форматах под все соцсети, выкладываем, тестируем и докручиваем до оплат.</p>
-
-    <div class="callout" style="margin-bottom: 18px;">
-      <b>Математический вывод по продуктовой линейке (почему убираем лишний шаг за 990 ₽):</b>
-      Для вашей аудитории 5 000 ₽ за 253 готовых ИИ-сотрудника - это уже понятный низкий порог входа. Если ставить перед ним отдельный платный товар за 990 ₽, часть людей остановится на нём и не дойдёт до Базы; а чтобы сделать 300 000 ₽ по 990 ₽, нужно 303 продажи вместо 60 по 5 000 ₽ (в 5 раз больше нагрузки на холодный трафик). Поэтому вводный 20-минутный урок для новичков («как поставить первого агента с нуля») мы <b>вшиваем первым модулем внутрь самой Базы за 5 000 / 9 000 ₽</b>, а воронка ведёт сразу в подписку и далее на Практикум.
-    </div>
-
-    <div class="flow">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4>Трафик из 6 соцсетей</h4>
-        <p>120+ ед. контента в месяц на ваших смыслах (без «нейрослопа»). Кодовое слово или ссылка в каждом касании.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4>Любой стартер на входе</h4>
-        <p>Тестируем, что даёт самую дешёвую заявку: интерактивный тест, статья-разбор, короткий бесплатник на 10-15 мин или автовебинар.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4>База (5 000 / 9 000 ₽)</h4>
-        <p>Прогрев в ТГ-боте на кейсах учеников 30-70 лет → выбор тарифа 1 мес (5К) или 3 мес (9К) + вшитый вводный урок для новичков.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h4>Дожим и апселл (23 900 - 119 000 ₽)</h4>
-        <p>Дожим по неоплатившим + через 10-14 дней автоматическое предложение подписчикам зайти на живой Практикум.</p>
+      <div class="card amber">
+        <span class="badge amber">Сегмент 3 · Новички 30-70 лет и МЛМ</span>
+        <h3>Понятный вход без технарства</h3>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Дают 80% сарафана на ваших потоках, но боятся кода и сложных терминалов. Закрываются коротким вводным уроком, вшитым внутрь самой Базы</p>
       </div>
     </div>
 
-    <div class="table-wrap" style="margin-top: 22px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Площадка</th>
-            <th>Форматы и адаптация под воронку</th>
-            <th>Объём в месяц</th>
-            <th>Задача в системе</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>Instagram</b></td>
-            <td>1 смысловой Reels в ленту/день + 1 тестовый Reels в <b>Пробном режиме</b>/день + карусели через день</td>
-            <td class="num"><b>75 ед./мес</b><br><small>60 видео + 15 каруселей</small></td>
-            <td>Пробный режим крутит ролики строго на НЕ-подписчиков, вытаскивая охваты и кодовые слова с «нулевого» аккаунта</td>
-          </tr>
-          <tr>
-            <td><b>Telegram</b> (2 559)</td>
-            <td>Экспертные посты, разборы кейсов, надиктовки, подводки к стартерам</td>
-            <td class="num"><b>20 ед./мес</b><br><small>5 постов/нед</small></td>
-            <td>Основное ядро прогрева и доверия; приём переливов и продажи Базы/Практикума</td>
-          </tr>
-          <tr>
-            <td><b>Threads</b></td>
-            <td>Короткие провокационные тезисы и микро-кейсы «как ИИ снял рутину»</td>
-            <td class="num"><b>20 ед./мес</b><br><small>5 постов/нед</small></td>
-            <td>Бесплатный органический охват среди предпринимателей и перелив в ТГ-бота</td>
-          </tr>
-          <tr>
-            <td><b>YouTube + VK + MAX</b></td>
-            <td>Размножение лучших вертикальных видео (Shorts / VK Клипы / MAX) + со 2-го мес длинные разборы (10-15 мин)</td>
-            <td class="num"><b>30-45 кросс-роликов</b><br><small>+ 2-4 длинных YT (с М2)</small></td>
-            <td>Реанимация YouTube (6 000 подп.) и долгосрочный поисковый трафик без бюджета на рекламу</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 3. ОБРАТНАЯ ВОРОНКА И ЮНИТ-ЭКОНОМИКА -->
-  <section id="economics">
-    <span class="sec-tag">03 · Обратная воронка и 4 сценария экономики за 3 месяца</span>
-    <h2>Математика проекта: выручка, расходы, чистая прибыль и оптимальный выбор</h2>
-    <p class="sec-lead">Считаем экономику честно, с учётом всех расходов (работа команды 300 000 ₽ за 3 месяца + сервисы ботов/рассылок ~24 000 ₽ + эквайринг 3,5%). Средний чек микса Базы (60% по 5 000 ₽ + 40% по 9 000 ₽) = <b>6 600 ₽</b>. В Месяце 1 сразу задействуем тёплую базу (148 учеников + 614 CRM + 2 559 ТГ), что даёт быстрый возврат вложений уже на старте.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Сценарий (за 3 месяца)</th>
-            <th>Охваты за 3 мес</th>
-            <th>Лидов в боте</th>
-            <th>CR в оплату</th>
-            <th>Оплат Базы (новых + продл.)</th>
-            <th>Апселл на Практикум (ср. 29К)</th>
-            <th>Выручка итого (3 мес)</th>
-            <th>Расходы (команда + сервисы + 3,5%)</th>
-            <th>Чистая прибыль / ROMI</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>1. Пессимистичный</b><br><small>без залётных видео</small></td>
-            <td class="num">220 000</td>
-            <td class="num">1 760 (0,8%)</td>
-            <td class="num">2,5%</td>
-            <td class="num">44 + 18 = 62</td>
-            <td class="num">2 чел. (58К)</td>
-            <td class="num"><b>467 200 ₽</b></td>
-            <td class="num">340 352 ₽</td>
-            <td class="num pos">+126 848 ₽<br><small>ROMI 37%</small></td>
-          </tr>
-          <tr class="hl">
-            <td><b>2. Реалистичный (Оптимальный)</b><br><small>2-3 прострела в мес</small></td>
-            <td class="num">480 000</td>
-            <td class="num">4 800 (1,0%)</td>
-            <td class="num">4,0%</td>
-            <td class="num">192 + 75 = 267</td>
-            <td class="num">5 чел. (145К)</td>
-            <td class="num"><b>1 907 200 ₽</b></td>
-            <td class="num">390 752 ₽</td>
-            <td class="num pos">+1 516 448 ₽<br><small>ROMI 388%</small></td>
-          </tr>
-          <tr>
-            <td><b>3. Оптимистичный</b><br><small>серийные прострелы</small></td>
-            <td class="num">1 050 000</td>
-            <td class="num">12 600 (1,2%)</td>
-            <td class="num">5,0%</td>
-            <td class="num">630 + 240 = 870</td>
-            <td class="num">10 чел. (290К)</td>
-            <td class="num"><b>6 032 000 ₽</b></td>
-            <td class="num">535 120 ₽</td>
-            <td class="num pos">+5 496 880 ₽<br><small>ROMI 1027%</small></td>
-          </tr>
-          <tr>
-            <td><b>4. Прорывной</b><br><small>вирусные связки + Директ</small></td>
-            <td class="num">1 800 000</td>
-            <td class="num">23 400 (1,3%)</td>
-            <td class="num">5,5%</td>
-            <td class="num">1 287 + 450 = 1 737</td>
-            <td class="num">18 чел. (522К)</td>
-            <td class="num"><b>11 986 200 ₽</b></td>
-            <td class="num">843 517 ₽</td>
-            <td class="num pos">+11 142 683 ₽<br><small>ROMI 1321%</small></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="callout">
-      <b>Главный вывод по сходимости экономики:</b>
-      1. <b>Точка безубыточности (окупаемость в 0 за 3 месяца)</b> наступает всего при <b>52 продажах Базы</b> (при ср. чеке 6 600 ₽), что закрывается даже в пессимистичном сценарии (плюс уже в 1-й месяц свою базу 148 учеников + 614 CRM + 2 559 ТГ можно конвертировать в 35-45 оплат).<br>
-      2. <b>Оптимальная стратегия:</b> в Месяце 1 запускаем воронку на тёплой базе + тестируем 2-3 стартера на органике (Trial Reels, Shorts, Threads); в Месяце 2 подключаем продления и апселл на Практикум; в Месяце 3 масштабируем связки с лучшим ROMI. Это выводит проект на <b>400 000+ ₽/мес к 3-му месяцу</b> и создаёт фундамент для роста к 1 000 000 ₽/мес на сопровождении.
-    </div>
-  </section>
-
-  <!-- 4. ЮНИТ-ЭКОНОМИКА И КОГОРТЫ -->
-  <section id="cohorts">
-    <span class="sec-tag">04 · Юнит-экономика, когорты и интерактивный калькулятор</span>
-    <h2>Юнит-экономика Реалистичного сценария и рост выручки по месяцам</h2>
-    <p class="sec-lead">Показываем стоимость привлечения лида и клиента при бюджете команды 100 000 ₽/мес в сравнении с 3-месячным LTV.</p>
-
-    <div class="table-wrap" style="margin-bottom: 18px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Показатель юнит-экономики (Реалистичный сценарий)</th>
-            <th>Значение</th>
-            <th>Как считается</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Цена нового лида в воронке (CPL)</td>
-            <td class="num"><b>62,5 ₽</b></td>
-            <td>100 000 ₽/мес ÷ 1 600 новых лидов/мес</td>
-          </tr>
-          <tr>
-            <td>Цена нового покупателя Базы (CAC)</td>
-            <td class="num"><b>1 563 ₽</b></td>
-            <td>100 000 ₽/мес ÷ 64 новых покупателя/мес</td>
-          </tr>
-          <tr>
-            <td>LTV клиента за 3 месяца (когорта)</td>
-            <td class="num pos"><b>10 680 ₽</b></td>
-            <td>С учётом продлений (40% в М2 и М3) + апселла на Практикум (3% по 29 000 ₽)</td>
-          </tr>
-          <tr>
-            <td>Отношение LTV / CAC</td>
-            <td class="num pos"><b>6,8×</b></td>
-            <td>Каждый вложенный рубль возвращается почти в 7 раз</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="chart-card">
-      <h3 style="margin:0 0 6px;">Когортная динамика выручки за 3 месяца (Реалистичный сценарий, руб.)</h3>
-      <div class="chart-wrap">
-        <canvas id="cohortChart"></canvas>
+    <div class="card">
+      <div class="seg-bar" id="horizon-tabs">
+        <button class="seg-btn active" onclick="setHorizon('3m', this)">3 месяца (Запуск и когорты К1-К3)</button>
+        <button class="seg-btn" onclick="setHorizon('6m', this)">6 месяцев (Масштабирование)</button>
+        <button class="seg-btn" onclick="setHorizon('12m', this)">12 месяцев (Весь 2027 год)</button>
       </div>
-    </div>
 
-    <div class="calc-box">
-      <span class="kicker" style="margin-bottom:6px;">Интерактивный калькулятор: покрутите цифры сами</span>
-      <h3 style="margin:0;font-size:20px;">Проверьте экономику под ваши охваты и конверсии</h3>
-      <div class="calc-grid">
+      <div class="donut-wrap">
+        <svg class="donut-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#e4e4e7" stroke-width="14"></circle>
+          <circle id="donut-arc" cx="50" cy="50" r="38" fill="none" stroke="#0f766e" stroke-width="14"
+                  stroke-dasharray="238.76" stroke-dashoffset="237.9" transform="rotate(-90 50 50)"
+                  style="transition: stroke-dashoffset 0.4s ease;"></circle>
+          <text id="donut-pct" x="50" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#18181b">0.32%</text>
+          <text x="50" y="60" text-anchor="middle" font-size="6.0" fill="#52525b">от онлайн-рынка (1.5М)</text>
+        </svg>
+
         <div>
-          <div class="slider-row">
-            <div class="slider-head"><span>Охваты за 3 месяца (все площадки)</span><b id="v-reach">480 000</b></div>
-            <input type="range" id="s-reach" min="150000" max="2000000" step="30000" value="480000">
+          <div class="legend-item">
+            <div><span class="dot" style="background:#18181b;"></span>Активный онлайн-рынок ИИ для бизнеса и экспертов в РФ</div>
+            <b>~1 500 000 чел./год</b>
           </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>CR из охвата в бота (%)</span><b id="v-cr-bot">1.0%</b></div>
-            <input type="range" id="s-cr-bot" min="0.5" max="2.5" step="0.1" value="1.0">
+          <div class="legend-item" style="background:#f0fdfa;">
+            <div><span class="dot" style="background:#0f766e;"></span><span id="h-label">Забираем в свою базу за 3 месяца</span></div>
+            <b id="h-val" style="color:#0f766e;">+4 800 чел. (0,32%)</b>
           </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>CR бота в оплату Базы (%)</span><b id="v-cr-buy">4.0%</b></div>
-            <input type="range" id="s-cr-buy" min="1.5" max="8.0" step="0.5" value="4.0">
+          <div class="legend-item">
+            <div><span class="dot" style="background:#b45309;"></span>Ориентир охватов на горизонте</div>
+            <b id="h-reach">480 000 просмотров</b>
           </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>Средний чек Базы (5 000 / 9 000 ₽)</span><b id="v-check">6 600 ₽</b></div>
-            <input type="range" id="s-check" min="5000" max="9000" step="200" value="6600">
-          </div>
+          <p id="h-note" style="margin:10px 0 0; font-size:14px; color:var(--muted);">В первые 3 месяца забираем всего 0,32% активного онлайн-рынка — реалистичная база без завышенных ожиданий</p>
         </div>
-        <div class="calc-res">
-          <div class="c-metric">
-            <span>База в боте за 3 мес (чел.)</span>
-            <b id="r-leads">4 800</b>
-          </div>
-          <div class="c-metric">
-            <span>Новых оплат Базы за 3 мес</span>
-            <b id="r-sales">192</b>
-          </div>
-          <div class="c-metric accent">
-            <span>Выручка Базы (новые + продл.)</span>
-            <b id="r-rev">1 762 200 ₽</b>
-          </div>
-          <div class="c-metric accent">
-            <span>Чистая прибыль за 3 мес (с апселлом)</span>
-            <b id="r-profit">1 516 448 ₽</b>
-          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. КОНКУРЕНТЫ -->
+  <section id="competitors">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">2 · Конкурентное окружение</span>
+        <h2>Реальные игроки в вашей нише: клубы, операционные системы и практикумы</h2>
+        <p>На рынке уже есть сильные клубы и готовые ОС со скиллами и движками. Вопрос победы здесь не в выдумывании «уникальности», а в точном позиционировании, доступной цене входа и отлаженной автоворонке</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:18px;">
+      <div class="card teal" style="padding:18px;">
+        <span class="badge teal">Клубы по контент-заводам</span>
+        <h3>Алекс Мерзляков · Артемий Миллер · Тимочка</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--muted);">Закрытые клубы и связки на Python / n8n / Claude Code / Codex с фокусом на контент-машины. Сильная техническая база, но высокий порог входа для управленцев и новичков 30-70 лет</p>
+      </div>
+      <div class="card indigo" style="padding:18px;">
+        <span class="badge indigo">ОС и вайб-кодинг</span>
+        <h3>Иван Сергеев (theivansergeev.com)</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--muted);">Готовая операционная система со скиллами, плагинами и движками + обучение вайб-кодингу. Высокий чек и глубокое погружение; База Светланы за 5 000 / 9 000 ₽ даёт более лёгкий вход на широкий рынок</p>
+      </div>
+      <div class="card amber" style="padding:18px;">
+        <span class="badge amber">Практикумы по ИИ</span>
+        <h3>Роман Жилин (zhilinroman.ru)</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--muted);">Живые 4-дневные интенсивы (35 000 - 40 000 ₽ и выше) с упором в маркетинг и контент. У Светланы фокус на бизнес-процессах и готовых ролях для любого бизнеса</p>
+      </div>
+    </div>
+
+    <details class="acc bright" style="margin-top:0;">
+      <summary>Развернуть сравнительную таблицу конкурентного окружения</summary>
+      <div class="acc-body tbl-scroll">
+        <table>
+          <thead><tr><th>Игрок / Направление</th><th>Формат и продукт</th><th>Фокус аудитории</th><th>Как конкурируем (позиция, чек, воронка)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Алекс Мерзляков</b> (@alexmerzliakov)</td><td>Клуб и практикумы по контент-заводам и автоворонкам</td><td>Маркетологи, продюсеры, инфобизнес</td><td>Забираем управленцев и твёрдый бизнес простым языком и готовыми 253 ролями</td></tr>
+            <tr><td><b>Артемий Миллер</b> (Viralex Club)</td><td>Закрытый клуб вайб-кодеров и контент-заводов</td><td>Технически продвинутые пользователи</td><td>У нас нет барьера Python/кода — человек ставит готового сотрудника за 20 минут</td></tr>
+            <tr><td><b>Тимочка</b></td><td>Обучение и проекты по контент-заводам</td><td>Контент-мейкеры и арбитраж</td><td>Фокус не только на контенте, а на 14 бизнес-направлениях и аналитике</td></tr>
+            <tr><td><b>Иван Сергеев</b> (theivansergeev.com)</td><td>Готовая ОС со скиллами, плагинами + вайб-кодинг</td><td>Предприниматели, готовые к глубокой сборке</td><td>Лёгкий вход за 5 000 / 9 000 ₽ через автоворонку с дальнейшим апселлом на Практикум</td></tr>
+            <tr><td><b>Роман Жилин</b> (zhilinroman.ru)</td><td>4-дневные воркшопы по ИИ (35-40К ₽)</td><td>Маркетинг, продажи, блогинг</td><td>Системная автоворонка в подписку + 80% органического сарафана на Практикуме</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2Б. КАКУЮ СИСТЕМУ МЫ СТРОИМ -->
+  <section id="system">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">2Б · Архитектура системы (полный цикл управления заявками и оплатами)</span>
+        <h2>Какую систему мы строим: от стартера до автоматических оплат и апселла</h2>
+        <p>Наше сопровождение — это не просто большой объём контента. Мы управляем заявками и оплатами, тестируем разные стартеры (статья, тест, короткое видео 10-15 мин или вебинар), размножаем под них контент во все соцсети, выкладываем и докручиваем воронки</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card teal">
+        <span class="badge teal">1. Внешний контур · 120+ ед./мес</span>
+        <h3>Что выходит в 6 соцсетях</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Instagram (75 ед./мес):</b> 1 смысловой Reels/день + 1 тестовый Reels в <b>Пробном режиме</b>/день (строго на не-подписчиков) + 15 каруселей/мес</li>
+          <li><b>Telegram (20 ед./мес):</b> 5 постов/нед в живом голосе Светланы без «нейрослопа»</li>
+          <li><b>Threads (20 ед./мес):</b> 5 провокационных тезисов и микро-кейсов в неделю</li>
+          <li><b>YouTube + VK + MAX:</b> размножение лучших роликов (30-45 кросс-единиц) + со 2-го мес длинные разборы YouTube (10-15 мин)</li>
+        </ul>
+      </div>
+
+      <div class="card indigo">
+        <span class="badge indigo">2. Перевод в бот · Пример автоматизации</span>
+        <h3>Как человек попадает в базу за 30 секунд</h3>
+        <div class="chat-box">
+          <div class="chat-msg user">БАЗА</div>
+          <div class="chat-msg bot"><b>Директ / Комментарий:</b> «Привет! Ловите подборку из 3 ИИ-сотрудников под вашу нишу и доступ к вводному разбору 👇»</div>
+          <div class="chat-msg bot"><b>Telegram-бот:</b> выдача стартера (интерактивный тест / статья / видео 10-15 мин / запись вебинара) + сегментация (бизнес / эксперт / новичок)</div>
+          <div class="chat-msg user">Забрать Базу (5 000 / 9 000 ₽) →</div>
+          <div class="chat-msg bot"><b>После оплаты:</b> доступ к 253 решениям + вшитый первым модулем 20-минутный урок «Как поставить первого агента»</div>
         </div>
+      </div>
+
+      <div class="card amber">
+        <span class="badge amber">3. Любые стартеры и отказ от лишнего чека 990 ₽</span>
+        <h3>Почему 5 000 / 9 000 ₽ — это уже точка входа</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Математически доказано:</b> чтобы сделать 300 000 ₽ по 990 ₽, нужно 303 оплаты вместо 60 по 5 000 ₽ (в 5 раз больше нагрузки на трафик)</li>
+          <li><b>Вводный урок внутри:</b> для новичков первый 20-минутный урок «куда нажать» вшивается внутрь самой Базы за 5 000 ₽</li>
+          <li><b>Гибкость стартеров:</b> тестируем на входе статью, интерактивный тест, 10-15 мин видео или вебинар — оставляем то, что даёт дешёвую заявку и высокую доходимость</li>
+        </ul>
+      </div>
+
+      <div class="card rose">
+        <span class="badge rose">4. Работа с базой (LTV и когорты)</span>
+        <h3>Как превращаем подписчиков Базы в учеников Практикума</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Тёплая база в Месяце 1:</b> сразу монетизируем 148 учеников + 614 CRM + 2 559 в ТГ (первые 35-50 оплат ещё до разгона холодного трафика)</li>
+          <li><b>Продления подписки:</b> 40% клиентов продлеваются на 2-й и 3-й месяц, создавая накопительную базу выручки</li>
+          <li><b>Апселл на Практикум (23 900 - 119 000 ₽):</b> 2,5-3% подписчиков Базы переходят на живой поток с куратором</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ОБРАТНАЯ ВОРОНКА И 4 СЦЕНАРИЯ (05-dekompoziciya) -->
+  <section id="decomp">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">3 · Обратная воронка и 4 сценария за 3 месяца</span>
+        <h2>От желаемой выручки к точным охватам, лидам и оплатам</h2>
+        <p>Нажмите на любой сценарий ниже — воронка, цифры конверсий и чистая прибыль пересчитаются мгновенно</p>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;" id="sc-tiles">
+      <div class="sc-tile" id="sc-pess" style="background:var(--rose-soft);" onclick="selectDecomp('pess')">
+        <div><span class="badge rose">1. Пессимистичный</span><h3 style="margin:0 0 6px;">220 000 охватов</h3><p style="margin:0; font-size:13px;">без залётных видео</p></div>
+        <span class="sc-cta">Открыть расчёт →</span>
+      </div>
+      <div class="sc-tile active" id="sc-real" style="background:var(--accent-soft);" onclick="selectDecomp('real')">
+        <div><span class="badge teal">2. Реалистичный (Оптимум)</span><h3 style="margin:0 0 6px;">480 000 охватов</h3><p style="margin:0; font-size:13px;">2-3 прострела в мес</p></div>
+        <span class="sc-cta">Открыть расчёт →</span>
+      </div>
+      <div class="sc-tile" id="sc-opt" style="background:var(--indigo-soft);" onclick="selectDecomp('opt')">
+        <div><span class="badge indigo">3. Оптимистичный</span><h3 style="margin:0 0 6px;">1 050 000 охватов</h3><p style="margin:0; font-size:13px;">серийные выстрелы</p></div>
+        <span class="sc-cta">Открыть расчёт →</span>
+      </div>
+      <div class="sc-tile" id="sc-wow" style="background:var(--amber-soft);" onclick="selectDecomp('wow')">
+        <div><span class="badge amber">4. Прорывной</span><h3 style="margin:0 0 6px;">1 800 000 охватов</h3><p style="margin:0; font-size:13px;">вирусные связки + Директ</p></div>
+        <span class="sc-cta">Открыть расчёт →</span>
+      </div>
+    </div>
+
+    <div class="card" id="decomp-card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+        <h3 id="decomp-title" style="margin:0;">Пример декомпозиции: Реалистичный сценарий (480 000 охватов за 3 мес)</h3>
+        <span id="decomp-badge" class="badge teal" style="margin:0;">Оптимальная стратегия</span>
+      </div>
+      <div id="decomp-steps"></div>
+    </div>
+
+    <div class="strip-3" style="margin-top:18px;">
+      <div class="strip-card"><img src="img/roadmap.png" alt="Платформа Светланы"><div class="cap"><b>База 253 ИИ-сотрудников</b>14 направлений бизнеса + вшитый вводный урок для новичков</div></div>
+      <div class="strip-card"><img src="img/zadachnik.png" alt="Задачник контента"><div class="cap"><b>Контент-машина под ключ</b>120+ единиц в месяц без ручной выкладки и «нейрослопа»</div></div>
+      <div class="strip-card"><img src="img/reels-frame.jpg" alt="Воронка в соцсетях"><div class="cap"><b>Пробный режим + 6 площадок</b>Вытаскиваем холодные охваты даже со «спящего» Instagram</div></div>
+    </div>
+  </section>
+
+  <!-- 4. КОГОРТЫ, ЮНИТ-ЭКОНОМИКА И КАЛЬКУЛЯТОР -->
+  <section id="cohorts">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">4 · Когорты, юнит-экономика и интерактивный калькулятор</span>
+        <h2>Как нарастает выручка по месяцам и из чего складывается LTV</h2>
+        <p>Средний чек микса Базы (60% по 5 000 ₽ + 40% по 9 000 ₽) = 6 600 ₽. Показываем помесячный рост с учётом тёплой базы в М1, продлений и апселлов на Практикум</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3>Когортная выручка по месяцам (Реалистичный сценарий, руб.)</h3>
+      <div style="height:290px; position:relative;"><canvas id="cohortChart"></canvas></div>
+    </div>
+
+    <details class="acc bright" style="margin-bottom:18px;">
+      <summary>Открыть таблицу юнит-экономики (CPL, CAC, LTV, LTV/CAC, точка безубыточности)</summary>
+      <div class="acc-body tbl-scroll">
+        <table>
+          <thead><tr><th>Метрика юнит-экономики (Реалистичный сценарий)</th><th class="num">Значение</th><th>Формула расчёта</th></tr></thead>
+          <tbody>
+            <tr><td>Цена нового лида в боте (CPL)</td><td class="num"><b>62,5 ₽</b></td><td>100 000 ₽/мес ÷ 1 600 новых лидов/мес</td></tr>
+            <tr><td>Цена нового покупателя Базы (CAC)</td><td class="num"><b>1 563 ₽</b></td><td>100 000 ₽/мес ÷ 64 новых покупателя/мес</td></tr>
+            <tr><td>LTV клиента за 3 месяца (когорта)</td><td class="num pos"><b>10 680 ₽</b></td><td>С учётом продлений (40% в М2 и М3) + апселла на Практикум (29 000 ₽)</td></tr>
+            <tr><td>Отношение LTV / CAC</td><td class="num pos"><b>6,8×</b></td><td>Каждый вложенный рубль возвращается почти в 7 раз</td></tr>
+            <tr><td>Точка безубыточности за 3 месяца</td><td class="num"><b>52 оплаты</b></td><td>При ср. чеке 6 600 ₽ полностью окупает 300К команды + сервисы + эквайринг</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="calc-box" id="calculator">
+      <h3 style="margin:0 0 6px; font-size:18px; color:#5eead4;">Интерактивный калькулятор: покрутите цифры сами</h3>
+      <p style="margin:0 0 16px; font-size:13px; color:#a1a1aa;">Меняйте охваты, конверсии и средний чек — экономика за 3 месяца пересчитается мгновенно</p>
+      <div class="calc-grid">
+        <div class="slider-row"><label><span>Охваты за 3 мес</span><b id="s-reach-v">480 000</b></label><input type="range" id="s-reach" min="150000" max="2000000" step="30000" value="480000" oninput="recalc()"></div>
+        <div class="slider-row"><label><span>CR в стартер/бота (%)</span><b id="s-kw-v">1.0%</b></label><input type="range" id="s-kw" min="0.5" max="2.5" step="0.1" value="1.0" oninput="recalc()"></div>
+        <div class="slider-row"><label><span>CR в оплату Базы (%)</span><b id="s-buy-v">4.0%</b></label><input type="range" id="s-buy" min="1.5" max="8.0" step="0.5" value="4.0" oninput="recalc()"></div>
+        <div class="slider-row"><label><span>Ср. чек Базы (₽)</span><b id="s-check-v">6 600 ₽</b></label><input type="range" id="s-check" min="5000" max="9000" step="200" value="6600" oninput="recalc()"></div>
+      </div>
+      <div class="calc-res">
+        <div><b id="r-leads">4 800</b><span>база в боте за 3 мес</span></div>
+        <div><b id="r-rev-mini">1 762 200 ₽</b><span>выручка Базы (новые + продл.)</span></div>
+        <div><b id="r-rev-main">145 000 ₽</b><span>апселл на Практикум (29К)</span></div>
+        <div><b id="r-profit">+1 516 448 ₽</b><span>чистая прибыль за 3 мес</span></div>
       </div>
     </div>
   </section>
 
   <!-- 5. ЗОНА ОТВЕТСТВЕННОСТИ И РИСКИ -->
-  <section id="risks">
-    <span class="sec-tag">05 · Где твёрдо, где гипотезы, гарантии и План «Б»</span>
-    <h2>Наша зона ответственности (Служба одного окна) и управление рисками</h2>
-    <p class="sec-lead">Первые 4-6 недель идёт этап проверки гипотез и поиска залетающих связок (формат стартера + хуки). Дальше модель становится предсказуемой и масштабируется.</p>
+  <section id="analytics">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">5 · Где твёрдо, где гипотезы и как управляем рисками</span>
+        <h2>Наша зона ответственности (Служба одного окна) и План «Б»</h2>
+        <p>Первые 4-6 недель — этап проверки гипотез по стартерам и хукам. Дальше модель выходит на предсказуемые цифры</p>
+      </div>
+    </div>
 
     <div class="grid-2">
       <div class="card teal">
         <span class="badge teal">Твёрдо · За что отвечаем на 100%</span>
-        <h3>Что мы забираем на себя</h3>
-        <ul class="clean">
-          <li>Разработка и сборка воронок под разные стартеры (тест, статья, короткое видео 10-15 мин, вебинар) + бот, приём оплат, дожим и апселл</li>
+        <h3>Наша зона ответственности</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Разработка и сборка воронок под любые стартеры (тест, статья, короткое видео 10-15 мин, вебинар) + бот, приём оплат, дожим и апселл</li>
           <li>Производство, редактура и выкладка <b>120+ единиц контента в месяц</b> (Instagram Reels + Пробный режим, карусели, Telegram, Threads, Shorts/VK/MAX)</li>
-          <li>Упаковка смыслов без «нейрослопа» в вашем живом голосе</li>
-          <li>Еженедельные сквозные отчёты (охваты → кодовые слова → лиды → оплаты → ROMI)</li>
-          <li><b>Гарантия процесса:</b> вы не управляете подрядчиками - общаетесь с одной командой, уделяя 1-2 часа в неделю на смыслы и согласование</li>
+          <li>Живой голос Светланы без «нейрослопа»</li>
+          <li>Еженедельные сквозные отчёты (охваты → заявки → оплаты → ROMI)</li>
+          <li><b>От Светланы требуется минимум:</b> 1 созвон (60 мин) на старте + 1-2 часа/нед на смыслы и согласование</li>
         </ul>
       </div>
       <div class="card amber">
-        <span class="badge amber">Гипотезы и План «Б»</span>
+        <span class="badge amber">Аналитика расхождений · Риски и План «Б»</span>
         <h3>Где можем не пробить KPI и как это лечим</h3>
-        <ul class="clean">
-          <li><b>Риск 1 (Instagram сейчас даёт 0 продаж):</b> новый аккаунт с нуля не заводим. Работаем на действующем через <b>Пробный режим (Trial Reels)</b> строго на НЕ-подписчиков</li>
-          <li><b>Риск 2 (ролики не пробивают 2-3 тыс. просмотров):</b> в 1-2 неделю меняем подачу и тестируем 3 сегмента боли (МСБ / эксперты / новички 30-70 лет), хиты сразу выводим в мега-постинг пробного режима (3-5/день)</li>
-          <li><b>Риск 3 (низкий CR в стартер &lt; 0,8%):</b> меняем сам стартер (например, с интерактивного теста на короткое видео 10-15 мин или статью-кейс) и переписываем призыв</li>
-          <li><b>Риск 4 (новички тормозят на установке):</b> вшиваем 20-минутный вводный урок первым экраном внутри Базы + подключаем нейропомощника платформы</li>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Риск 1 (Instagram сейчас даёт 0 продаж):</b> новый аккаунт не создаём. Работаем через <b>Пробный режим (Trial Reels)</b> строго на не-подписчиков</li>
+          <li><b>Риск 2 (ролики не пробивают 2-3 тыс. просмотров):</b> в 1-2 неделю тестируем 3 разных угла (МСБ / эксперты / новички 30-70 лет), хиты уводим в мега-постинг пробного режима (3-5/день)</li>
+          <li><b>Риск 3 (низкий CR в стартер &lt; 0,8%):</b> меняем формат стартера (например, с теста на бесплатное видео 10-15 мин или статью) и переписываем призыв</li>
+          <li><b>Риск 4 (новички тормозят на установке):</b> вшиваем 20-минутный вводный урок первым модулем внутри Базы + нейропомощник платформы</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 6. ГАНТ 12 НЕДЕЛЬ -->
+  <!-- 6. ГАНТ 13 НЕДЕЛЬ + ПЛАН 2027 -->
   <section id="gantt">
-    <span class="sec-tag">06 · Понедельный график запуска (12 недель) и дальнейшее сопровождение</span>
-    <h2>Дорожная карта: от разработки к работающей системе и сопровождению</h2>
-    <p class="sec-lead">Внедрять нашу контент-систему вам на компьютер не нужно (у вас есть своя). Мы работаем на своей стороне как внешний отдел маркетинга и воронок. После 3-го месяца готовую работающую систему можно перевести на дальнейшее сопровождение (в том числе подключить второе направление Faberlic).</p>
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">6 · Дорожная карта (13 недель) и горизонт 2027 года</span>
+        <h2>Понедельный график запуска и переход на сопровождение</h2>
+        <p>Полная прозрачность: кто, что и на какой неделе делает. Внедрять нашу систему на ваш компьютер не нужно (у вас есть своя), мы работаем на своей стороне</p>
+      </div>
+    </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Недели</th>
-            <th>Разработка и докрутка воронок</th>
-            <th>Контент и трафик</th>
-            <th>Ключевая метрика этапа</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><b>Нед. 1-2</b></td>
-            <td>Аудит смыслов, вшивание вводного урока в Базу, сборка стартера №1 (тест/видео), ТГ-бота, меток и оплат</td>
-            <td>1 созвон (60 мин) на снятие голоса, производство первых 30 роликов и каруселей, запуск по тёплой базе</td>
-            <td>Готовая воронка + старт касаний по 148 ученикам и 614 CRM</td>
-          </tr>
-          <tr>
-            <td><b>Нед. 3-4</b></td>
-            <td>Анализ первых оплат с базы и ТГ (2 559 подп.), сборка цепочки дожима по неоплатившим</td>
-            <td>Выход на темп 120 ед./мес (Reels + Trial Reels + карусели + ТГ + Threads + кросс в Shorts/VK/MAX)</td>
-            <td><b>Первые 35-50 оплат (230-330 тыс. ₽)</b>, первые замеры CPL</td>
-          </tr>
-          <tr>
-            <td><b>Нед. 5-8</b><br><small>Месяц 2</small></td>
-            <td>Тест стартера №2 (напр. 10-15 мин бесплатник или вебинар), запуск автоматического апселла на Практикум</td>
-            <td>Масштабирование залетающих хуков в Пробном режиме, старт длинных разборов на YouTube (10-15 мин)</td>
-            <td>Рост CR бота до 4%, первые продления Базы и апселлы</td>
-          </tr>
-          <tr>
-            <td><b>Нед. 9-12</b><br><small>Месяц 3</small></td>
-            <td>Докрутка узких паков под разные сегменты, фиксация когортной аналитики, подготовка к следующему этапу</td>
-            <td>Удвоение объёма на залетающих форматах, подключение Яндекс.Директа / посевов ТГ (при подтверждённом ROMI)</td>
-            <td><b>Стабильная автоворонка (300-410К+/мес)</b>, переход на сопровождение</td>
-          </tr>
-        </tbody>
-      </table>
+    <div style="margin-bottom:18px;">
+      <div class="kg-legend">
+        <span><i style="background:#3730a3;"></i>Воронка и стартеры</span>
+        <span><i style="background:#b45309;"></i>Контент (6 соцсетей + Trial Reels)</span>
+        <span><i style="background:#0f766e;"></i>База, продления и дожим</span>
+        <span><i style="background:#be123c;"></i>Апселл и масштабирование</span>
+        <span><i style="border:2px solid #18181b; background:#fff;"></i>Созвон / Контрольная точка</span>
+      </div>
+      <div class="kg-box"><div class="kg-grid" id="kg-gantt"></div></div>
+    </div>
+
+    <div class="card">
+      <h3>Горизонт на весь 2027 год (с учётом сопровождения и подключения Faberlic с Q2)</h3>
+      <div style="height:240px; position:relative;"><canvas id="chart-2027"></canvas></div>
     </div>
   </section>
 
-  <!-- 7. ОБОСНОВАНИЕ СТОИМОСТИ И СОСТАВ РАБОТ -->
+  <!-- 7. СТОИМОСТЬ, СОСТАВ РАБОТ И ОКУПАЕМОСТЬ -->
   <section id="offer">
-    <span class="sec-tag">07 · Состав работ по месяцам и обоснование стоимости</span>
-    <h2>Что именно входит в каждый месяц работы и почему это стоит 100 000 ₽/мес</h2>
-    <p class="sec-lead">Чтобы собрать такую систему на рынке по отдельности, нужны 4 специалиста: стратег-воронщик (60-80 тыс./мес), сценарист-копирайтер (40 тыс./мес), монтажёр/дизайнер (35 тыс./мес) и техспец по ботам и аналитике (40 тыс./мес + от 50 тыс. за сборку). По рынку это <b>500 000 - 620 000 ₽ за 3 месяца</b> и ваше время на управление людьми. У нас вы получаете весь цикл в одном окне за <b>100 000 ₽/мес (300 000 ₽ за 3 месяца)</b>.</p>
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">7 · Состав работ по месяцам, стоимость и окупаемость</span>
+        <h2>Что входит в Месяц 1, 2, 3 и полная сверка чистой прибыли</h2>
+        <p>Чтобы нанять такую команду по отдельности на рынке (стратег + сценарист + монтажёр/дизайнер + техспец по воронкам), нужно 500 000 - 620 000 ₽ за 3 месяца. У нас полный цикл в одном окне стоит <b>100 000 ₽/мес × 3 мес = 300 000 ₽</b>, после чего проект можно перевести на дальнейшее сопровождение</p>
+      </div>
+    </div>
 
-    <div class="grid-3" style="margin-bottom: 22px;">
-      <div class="card">
+    <div class="grid-3" style="margin-bottom:18px;">
+      <div class="card teal">
         <span class="badge teal">Месяц 1 · 100 000 ₽</span>
-        <h3>Сборка воронки, база и старт контента</h3>
-        <ul class="clean">
-          <li>Упаковка оффера Базы + вшивание вводного урока</li>
-          <li>Разработка стартера №1 и сборка ТГ-воронки с метками</li>
-          <li>Запуск продаж по 148 ученикам, 614 CRM и ТГ</li>
-          <li>Производство и выкладка 120 ед. контента</li>
+        <h3>Сборка воронки, база и старт</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Упаковка Базы + вшивание вводного урока</li>
+          <li>Сборка стартера №1, ТГ-бота, меток и оплат</li>
+          <li>Запуск продаж по 148 уч., 614 CRM и ТГ</li>
+          <li>120+ ед. контента по 6 площадкам</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card indigo">
         <span class="badge indigo">Месяц 2 · 100 000 ₽</span>
-        <h3>Тесты стартеров, дожим и YouTube</h3>
-        <ul class="clean">
-          <li>Тест альтернативного стартера (видео/статья/вебинар)</li>
-          <li>Докрутка дожима в боте и апселла на Практикум</li>
-          <li>120 ед. контента + масштабирование хитов в Trial Reels</li>
-          <li>Старт длинных видео на YouTube + сквозной отчёт</li>
+        <h3>Тесты стартеров и докрутка</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Тест стартера №2 (видео 10-15 мин / вебинар)</li>
+          <li>Докрутка дожима и апселла на Практикум</li>
+          <li>Масштабирование хитов в Trial Reels</li>
+          <li>Старт длинного YouTube + сквозная аналитика</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card amber">
         <span class="badge amber">Месяц 3 · 100 000 ₽</span>
-        <h3>Масштабирование и выход на систему</h3>
-        <ul class="clean">
-          <li>Докрутка конверсии воронки до целевых 4-5%</li>
-          <li>120 ед. контента + подключение Директа/посевов</li>
-          <li>Фиксация когорт продлений и отчёт за цикл</li>
-          <li>Перевод проекта на дальнейшее сопровождение (вкл. Faberlic)</li>
+        <h3>Масштаб и передача на сопровождение</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Докрутка CR воронки до целевых 4-5%</li>
+          <li>Подключение Директа/посевов (при ROMI &gt; 200%)</li>
+          <li>Фиксация когорт продлений</li>
+          <li>Переход на сопровождение (вкл. трек Faberlic)</li>
         </ul>
       </div>
     </div>
 
-    <div class="offer-box">
-      <div>
-        <span class="kicker" style="background:rgba(255,255,255,0.18);color:#fff;">Полный цикл · Елена + Рома</span>
-        <h2 style="color:#fff;margin:0 0 12px;">Автоворонка + контент-маркетинг на 3 месяца под ключ</h2>
-        <ul class="clean" style="color:#e2e8f0;">
-          <li>Разработка, внедрение, тесты и докрутка воронок под любые стартеры</li>
-          <li>120+ единиц контента в месяц по 6 площадкам без «нейрослопа»</li>
-          <li>Сквозная аналитика от ролика до оплаты каждую неделю</li>
-          <li>После 3-го месяца: перевод на постоянное сопровождение и масштабирование к 1 000 000 ₽/мес</li>
-        </ul>
-      </div>
-      <div class="offer-price">
-        <small>Стоимость работы команды</small>
-        <div class="big">100 000 ₽/мес</div>
-        <small style="margin-bottom:14px;">Контракт на цикл 3 месяца (итого 300 000 ₽ за полный запуск до работающей системы)</small>
-        <small style="border-top:1px solid rgba(255,255,255,0.2);padding-top:12px;">Точка безубыточности: всего 52 оплаты Базы за 3 месяца (при реалистичном прогнозе 267 оплат + 5 апселлов)</small>
-      </div>
+    <div class="card">
+      <details class="acc bright" style="margin-top:0;">
+        <summary>Открыть полную сверку окупаемости за 3 месяца (выручка, все расходы 300К + сервисы + 3,5% эквайринг, чистая прибыль)</summary>
+        <div class="acc-body tbl-scroll">
+          <table>
+            <thead><tr><th>Сценарий (3 месяца)</th><th class="num">Выручка итого</th><th class="num">Сервисы + Экв. 3,5%</th><th class="num">Команда (3 мес)</th><th class="num">Чистая прибыль</th></tr></thead>
+            <tbody>
+              <tr><td><b>1. Пессимистичный</b> (220К)</td><td class="num">467 200 ₽</td><td class="num">40 352 ₽</td><td class="num">300 000 ₽</td><td class="num pos">+126 848 ₽</td></tr>
+              <tr><td><b>2. Реалистичный</b> (480К)</td><td class="num">1 907 200 ₽</td><td class="num">90 752 ₽</td><td class="num">300 000 ₽</td><td class="num pos">+1 516 448 ₽</td></tr>
+              <tr><td><b>3. Оптимистичный</b> (1,05М)</td><td class="num">6 032 000 ₽</td><td class="num">235 120 ₽</td><td class="num">300 000 ₽</td><td class="num pos">+5 496 880 ₽</td></tr>
+              <tr><td><b>4. Прорывной</b> (1,8М)</td><td class="num">11 986 200 ₽</td><td class="num">543 517 ₽</td><td class="num">300 000 ₽</td><td class="num pos">+11 142 683 ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
   </section>
 
 </div>
 
 <script>
-  const ctx = document.getElementById('cohortChart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['Месяц 1 (База + сборка)', 'Месяц 2 (Тесты + органика)', 'Месяц 3 (Масштаб + продления)'],
-      datasets: [
-        { label: 'Новые продажи Базы (5К / 9К)', data: [290400, 422400, 554400], backgroundColor: '#0f766e', borderRadius: 6 },
-        { label: 'Продления подписки', data: [0, 165000, 330000], backgroundColor: '#14b8a6', borderRadius: 6 },
-        { label: 'Апселл на Практикум (ср. 29К)', data: [29000, 58000, 58000], backgroundColor: '#f59e0b', borderRadius: 6 }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        x: { stacked: true },
-        y: { stacked: true, ticks: { callback: v => (v / 1000) + ' тыс. ₽' } }
-      },
-      plugins: {
-        legend: { position: 'bottom' },
-        tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y.toLocaleString('ru-RU') + ' ₽' } }
-      }
-    }
-  });
+const horizons = {
+  '3m': { pct: 0.32, offset: 237.9, lbl: 'Забираем в свою базу за 3 месяца', val: '+4 800 чел. (0,32%)', reach: '480 000 просмотров', note: 'В первые 3 месяца забираем всего 0,32% активного онлайн-рынка — реалистичная база без завышенных ожиданий' },
+  '6m': { pct: 0.95, offset: 236.4, lbl: 'Забираем в свою базу за 6 месяцев', val: '+14 250 чел. (0,95%)', reach: '1 350 000 просмотров', note: 'К 6-му месяцу работает органика YouTube, Trial Reels и повторные касания по базе' },
+  '12m': { pct: 2.40, offset: 233.0, lbl: 'Забираем в свою базу за 2027 год', val: '+36 000 чел. (2,40%)', reach: '3 400 000 просмотров', note: 'Годовой потенциал с учётом подключения второго трека (Faberlic) и системного YouTube' }
+};
+function setHorizon(k, btn) {
+  document.querySelectorAll('#horizon-tabs .seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const h = horizons[k];
+  document.getElementById('donut-arc').style.strokeDashoffset = h.offset;
+  document.getElementById('donut-pct').textContent = h.pct + '%';
+  document.getElementById('h-label').textContent = h.lbl;
+  document.getElementById('h-val').textContent = h.val;
+  document.getElementById('h-reach').textContent = h.reach;
+  document.getElementById('h-note').textContent = h.note;
+}
 
-  const sReach = document.getElementById('s-reach');
-  const sCrBot = document.getElementById('s-cr-bot');
-  const sCrBuy = document.getElementById('s-cr-buy');
-  const sCheck = document.getElementById('s-check');
-  const fmt = n => Math.round(n).toLocaleString('ru-RU');
-
-  function updateCalc() {
-    const reach = +sReach.value;
-    const crBot = +sCrBot.value;
-    const crBuy = +sCrBuy.value;
-    const check = +sCheck.value;
-
-    document.getElementById('v-reach').textContent = fmt(reach);
-    document.getElementById('v-cr-bot').textContent = crBot.toFixed(1) + '%';
-    document.getElementById('v-cr-buy').textContent = crBuy.toFixed(1) + '%';
-    document.getElementById('v-check').textContent = fmt(check) + ' ₽';
-
-    const leads = reach * (crBot / 100);
-    const sales = leads * (crBuy / 100);
-    const baseRev = sales * check * 1.39; // с учётом продлений за 3 мес
-    const upsell = Math.round(sales * 0.026) * 29000;
-    const totalRev = baseRev + upsell;
-    const costs = 300000 + 24000 + totalRev * 0.035;
-    const profit = totalRev - costs;
-
-    document.getElementById('r-leads').textContent = fmt(leads);
-    document.getElementById('r-sales').textContent = fmt(sales);
-    document.getElementById('r-rev').textContent = fmt(baseRev) + ' ₽';
-    document.getElementById('r-profit').textContent = fmt(profit) + ' ₽';
+const decomps = {
+  pess: {
+    title: 'Декомпозиция: Пессимистичный (220 000 охватов за 3 мес)',
+    badge: 'Запас прочности: окупается даже без залётных видео',
+    steps: [
+      ['1. Охваты (без прострелов)', '480 роликов/постов × ~450-500 просмотров', '220 000'],
+      ['2. Переходы в стартер / бота', 'CR 0,8% из просмотра в кодовое слово/ссылку', '1 760 лидов'],
+      ['3. Оплаты Базы (новых + продления)', 'CR 2,5% (44 новых + 18 продлений по 6 600 ₽)', '62 оплаты (409 200 ₽)'],
+      ['4. Апселл на Практикум + Чистая прибыль', '2 чел. по 29 000 ₽ · за вычетом 300К + сервисов + 3,5%', '+126 848 ₽ чистыми']
+    ]
+  },
+  real: {
+    title: 'Декомпозиция: Реалистичный (480 000 охватов за 3 мес)',
+    badge: 'Оптимальная стратегия · Выход на 400К+/мес к М3',
+    steps: [
+      ['1. Охваты (2-3 прострела в мес)', 'Лента + Trial Reels + YouTube Shorts + ТГ + Threads', '480 000'],
+      ['2. Переходы в стартер / бота', 'CR 1,0% + монетизация тёплой базы 614 CRM / 2 559 ТГ', '4 800 лидов'],
+      ['3. Оплаты Базы (новых + продления)', 'CR 4,0% (192 новых + 75 продлений по 6 600 ₽)', '267 оплат (1 762 200 ₽)'],
+      ['4. Апселл на Практикум + Чистая прибыль', '5 чел. по 29 000 ₽ (145К) · за вычетом 300К + сервисов', '+1 516 448 ₽ чистыми']
+    ]
+  },
+  opt: {
+    title: 'Декомпозиция: Оптимистичный (1 050 000 охватов за 3 мес)',
+    badge: 'Серийные прострелы 30-50К просмотров',
+    steps: [
+      ['1. Охваты', 'Масштабирование хитовых заголовков в Trial Reels', '1 050 000'],
+      ['2. Переходы в стартер / бота', 'CR 1,2% из охватов', '12 600 лидов'],
+      ['3. Оплаты Базы (новых + продления)', 'CR 5,0% (630 новых + 240 продлений по 6 600 ₽)', '870 оплат (5 742 000 ₽)'],
+      ['4. Апселл на Практикум + Чистая прибыль', '10 чел. по 29 000 ₽ (290К) · чистый итог за 3 мес', '+5 496 880 ₽ чистыми']
+    ]
+  },
+  wow: {
+    title: 'Декомпозиция: Прорывной (1 800 000 охватов за 3 мес)',
+    badge: 'Вирусные связки + подключение Яндекс.Директа',
+    steps: [
+      ['1. Охваты', 'Прострелы 100К+ в Reels/Shorts + платный трафик', '1 800 000'],
+      ['2. Переходы в стартер / бота', 'CR 1,3% из охватов', '23 400 лидов'],
+      ['3. Оплаты Базы (новых + продления)', 'CR 5,5% (1 287 новых + 450 продлений по 6 600 ₽)', '1 737 оплат (11 464 200 ₽)'],
+      ['4. Апселл на Практикум + Чистая прибыль', '18 чел. по 29 000 ₽ (522К) · чистый итог за 3 мес', '+11 142 683 ₽ чистыми']
+    ]
   }
+};
+function selectDecomp(k) {
+  document.querySelectorAll('.sc-tile').forEach(t => t.classList.remove('active'));
+  document.getElementById('sc-' + k).classList.add('active');
+  const d = decomps[k];
+  document.getElementById('decomp-title').textContent = d.title;
+  document.getElementById('decomp-badge').textContent = d.badge;
+  document.getElementById('decomp-steps').innerHTML = d.steps.map(s =>
+    `<div class="decomp-step"><div><b>${s[0]}</b><small>${s[1]}</small></div><div class="decomp-num">${s[2]}</div></div>`
+  ).join('');
+}
+selectDecomp('real');
 
-  [sReach, sCrBot, sCrBuy, sCheck].forEach(el => el.addEventListener('input', updateCalc));
-  updateCalc();
+new Chart(document.getElementById('cohortChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Месяц 1 (База + сборка)', 'Месяц 2 (Тесты + органика)', 'Месяц 3 (Масштаб + продления)'],
+    datasets: [
+      { label: 'Новые продажи Базы (5К / 9К)', data: [290400, 422400, 554400], backgroundColor: '#0f766e', borderRadius: 6 },
+      { label: 'Продления подписки', data: [0, 165000, 330000], backgroundColor: '#14b8a6', borderRadius: 6 },
+      { label: 'Апселл на Практикум (ср. 29К)', data: [29000, 58000, 58000], backgroundColor: '#f59e0b', borderRadius: 6 }
+    ]
+  },
+  options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, ticks: { callback: v => (v/1000)+'К ₽' } } }, plugins: { legend: { position: 'bottom' } } }
+});
+
+new Chart(document.getElementById('chart-2027').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: ['М1', 'М2', 'М3', 'М4 (Faberlic)', 'М5', 'М6', 'М7', 'М8', 'М9', 'М10', 'М11', 'М12'],
+    datasets: [{
+      label: 'Потенциал выручки 2027 (₽/мес)',
+      data: [319400, 645400, 942400, 1100000, 1350000, 1600000, 1750000, 1900000, 2100000, 2350000, 2500000, 2700000],
+      borderColor: '#0f766e', backgroundColor: 'rgba(15,118,110,0.12)', fill: true, tension: 0.35, borderWidth: 3
+    }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { callback: v => (v/1000000).toFixed(1)+'М ₽' } } }, plugins: { legend: { position: 'bottom' } } }
+});
+
+function recalc() {
+  const reach = +document.getElementById('s-reach').value;
+  const kw = +document.getElementById('s-kw').value;
+  const buy = +document.getElementById('s-buy').value;
+  const check = +document.getElementById('s-check').value;
+  const fmt = n => Math.round(n).toLocaleString('ru-RU');
+  document.getElementById('s-reach-v').textContent = fmt(reach);
+  document.getElementById('s-kw-v').textContent = kw.toFixed(1) + '%';
+  document.getElementById('s-buy-v').textContent = buy.toFixed(1) + '%';
+  document.getElementById('s-check-v').textContent = fmt(check) + ' ₽';
+  const leads = reach * (kw / 100);
+  const sales = leads * (buy / 100);
+  const baseRev = sales * check * 1.39;
+  const upsell = Math.round(sales * 0.026) * 29000;
+  const tot = baseRev + upsell;
+  const profit = tot - (300000 + 24000 + tot * 0.035);
+  document.getElementById('r-leads').textContent = fmt(leads);
+  document.getElementById('r-rev-mini').textContent = fmt(baseRev) + ' ₽';
+  document.getElementById('r-rev-main').textContent = fmt(upsell) + ' ₽';
+  document.getElementById('r-profit').textContent = (profit >= 0 ? '+' : '') + fmt(profit) + ' ₽';
+}
+recalc();
+
+// Гант 13 недель
+const kg = document.getElementById('kg-gantt');
+let gHtml = `<div class="kg-hd" style="text-align:left;padding-left:12px;"><b>Направление</b></div>`;
+for (let w = 1; w <= 13; w++) gHtml += `<div class="kg-hd"><b>Н${w}</b></div>`;
+const rows = [
+  ['Созвон и смыслы', '#18181b', [[1,1,'Старт 60м',1],[5,5,'Итог М1',1],[9,9,'Итог М2',1],[13,13,'Передача',1]]],
+  ['Воронка и стартеры', '#3730a3', [[1,2,'Сборка + бот + урок'],[3,6,'Тест стартера №2'],[7,13,'Докрутка CR и апселлов']]],
+  ['Контент (120 ед./мес)', '#b45309', [[1,4,'Старт 6 соцсетей + Trial'],[5,8,'Масштаб хитов + YT'],[9,13,'Стабильный поток + Директ']]],
+  ['Тёплая база и дожим', '#0f766e', [[2,4,'148 уч. + 614 CRM + ТГ'],[5,13,'Когорты продлений и дожим']]],
+  ['Апселл и Faberlic', '#be123c', [[4,9,'Апселл на Практикум'],[10,13,'Подготовка трека Faberlic']]]
+];
+rows.forEach(([name, col, bars]) => {
+  gHtml += `<div class="kg-lbl"><i style="background:${col};"></i>${name}</div>`;
+  for (let w = 1; w <= 13; w++) gHtml += `<div class="kg-cell" style="grid-column:${w+1};grid-row:${rows.findIndex(r=>r[0]===name)+2};"></div>`;
+});
+kg.innerHTML = gHtml;
+rows.forEach(([, col, bars], idx) => {
+  bars.forEach(([s, e, txt, ms]) => {
+    const el = document.createElement('div');
+    el.className = 'kg-bar' + (ms ? ' ms' : '');
+    el.style.gridColumn = `${s+1} / ${e+2}`;
+    el.style.gridRow = idx + 2;
+    el.style.background = col;
+    el.style.color = ms ? col : '#fff';
+    el.textContent = txt;
+    kg.appendChild(el);
+  });
+});
 </script>
 </body>
 </html>
